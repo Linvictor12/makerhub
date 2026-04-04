@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — MakerHub{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h2 fw-bold">🏆 Challenge Leaderboard</h1>
+  <a href="{{ url_for('submit') }}" class="btn btn-primary">+ Submit Idea</a>
+</div>
+
+{% if entries %}
+  <p class="text-muted">Ranked by upvotes. Top 3 entries receive trophy badges.</p>
+  <div class="row g-4">
+    {% for entry in entries %}
+      {% set rank = loop.index %}
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+              <div>
+                <!-- Rank badge -->
+                {% if rank == 1 %}
+                  <span class="trophy-gold me-1" title="1st place">🥇</span>
+                {% elif rank == 2 %}
+                  <span class="trophy-silver me-1" title="2nd place">🥈</span>
+                {% elif rank == 3 %}
+                  <span class="trophy-bronze me-1" title="3rd place">🥉</span>
+                {% else %}
+                  <span class="text-muted me-1 fw-bold">#{{ rank }}</span>
+                {% endif %}
+
+                <span class="h5 fw-bold mb-0">{{ entry.project_title }}</span>
+
+                <!-- Safety + Challenge Eligible badges -->
+                {% if entry.safety_badge %}
+                  <span class="badge bg-success ms-2">✔ Safety Badge</span>
+                  <span class="badge bg-warning text-dark ms-1">⚡ Challenge Eligible</span>
+                {% endif %}
+              </div>
+
+              <!-- Upvote button -->
+              <form method="POST" action="{{ url_for('upvote', entry_id=entry.id) }}">
+                <button type="submit" class="btn btn-outline-primary btn-sm">
+                  👍 {{ entry.upvotes }}
+                </button>
+              </form>
+            </div>
+
+            <p class="text-muted mb-1 mt-1">
+              <strong>{{ entry.club_name }}</strong> — {{ entry.school }}
+            </p>
+            <p class="mb-2">{{ entry.description }}</p>
+
+            <div class="d-flex flex-wrap gap-3">
+              <span>
+                💰 <strong>Cost:</strong> ${{ "%.2f"|format(entry.estimated_cost) }}
+              </span>
+              <span>
+                📈 <strong>Return/Impact:</strong> ${{ "%.2f"|format(entry.estimated_return) }}
+              </span>
+              <span>
+                <span class="badge bg-info text-dark roi-badge">
+                  ROI: {{ entry.roi }}
+                </span>
+              </span>
+            </div>
+
+            <p class="text-muted small mt-2 mb-0">
+              🛠 {{ entry.tools_materials }}
+            </p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="text-center py-5">
+    <p class="lead text-muted">No project ideas submitted yet.</p>
+    <a href="{{ url_for('submit') }}" class="btn btn-primary btn-lg">Be the first to submit!</a>
+  </div>
+{% endif %}
+{% endblock %}

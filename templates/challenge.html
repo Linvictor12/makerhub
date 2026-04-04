@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Challenge Details — MakerHub{% endblock %}
+
+{% block content %}
+<h1 class="h2 fw-bold mb-4">🏅 Challenge Details</h1>
+
+<!-- Active challenge info -->
+<div class="card border-0 shadow-sm mb-5">
+  <div class="card-body p-4">
+    <h2 class="h4 fw-bold text-primary">{{ challenge.name }}</h2>
+    <dl class="row mt-3 mb-0">
+      <dt class="col-sm-3">Deadline</dt>
+      <dd class="col-sm-9">{{ challenge.deadline }}</dd>
+      <dt class="col-sm-3">Prize</dt>
+      <dd class="col-sm-9">{{ challenge.prize }}</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- Entries sorted by ROI -->
+<h2 class="h4 fw-bold mb-3">Entries Ranked by ROI Score</h2>
+<p class="text-muted small mb-3">ROI = Estimated Return ÷ Estimated Cost (higher is better)</p>
+
+{% if entries %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th>#</th>
+          <th>Project Title</th>
+          <th>Club / School</th>
+          <th class="text-end">Cost ($)</th>
+          <th class="text-end">Return ($)</th>
+          <th class="text-end">ROI</th>
+          <th class="text-center">Safety Badge</th>
+          <th class="text-center">Upvotes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+          <tr {% if loop.index <= 3 %}class="table-warning fw-semibold"{% endif %}>
+            <td>
+              {% if loop.index == 1 %}🥇
+              {% elif loop.index == 2 %}🥈
+              {% elif loop.index == 3 %}🥉
+              {% else %}{{ loop.index }}
+              {% endif %}
+            </td>
+            <td>{{ entry.project_title }}</td>
+            <td>
+              <span class="d-block">{{ entry.club_name }}</span>
+              <span class="text-muted small">{{ entry.school }}</span>
+            </td>
+            <td class="text-end">{{ "%.2f"|format(entry.estimated_cost) }}</td>
+            <td class="text-end">{{ "%.2f"|format(entry.estimated_return) }}</td>
+            <td class="text-end">
+              <span class="badge bg-info text-dark">{{ entry.roi }}</span>
+            </td>
+            <td class="text-center">
+              {% if entry.safety_badge %}
+                <span class="badge bg-success">✔ Yes</span>
+              {% else %}
+                <span class="badge bg-secondary">No</span>
+              {% endif %}
+            </td>
+            <td class="text-center">{{ entry.upvotes }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="text-center py-5">
+    <p class="lead text-muted">No entries yet. Be the first to submit!</p>
+    <a href="{{ url_for('submit') }}" class="btn btn-primary btn-lg">Submit a Project Idea</a>
+  </div>
+{% endif %}
+{% endblock %}
