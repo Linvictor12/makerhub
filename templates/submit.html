@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Submit Idea — MakerHub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-7">
+    <h1 class="h2 fw-bold mb-4">💡 Submit a Project Idea</h1>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('submit') }}" novalidate>
+
+          <div class="mb-3">
+            <label for="club_name" class="form-label fw-semibold">Club / Org Name <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="club_name"
+              name="club_name"
+              placeholder="e.g. Robotics Club"
+              value="{{ form_data.get('club_name', '') }}"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="school" class="form-label fw-semibold">School <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="school"
+              name="school"
+              placeholder="e.g. Lincoln High School"
+              value="{{ form_data.get('school', '') }}"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="project_title" class="form-label fw-semibold">Project Title <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="project_title"
+              name="project_title"
+              placeholder="e.g. Solar-Powered Vertical Garden"
+              value="{{ form_data.get('project_title', '') }}"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label fw-semibold">Description <span class="text-danger">*</span></label>
+            <textarea
+              class="form-control"
+              id="description"
+              name="description"
+              rows="4"
+              placeholder="Describe your project idea, goals, and expected impact…"
+              required
+            >{{ form_data.get('description', '') }}</textarea>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+              <label for="estimated_cost" class="form-label fw-semibold">
+                Estimated Cost ($) <span class="text-danger">*</span>
+              </label>
+              <input
+                type="number"
+                class="form-control"
+                id="estimated_cost"
+                name="estimated_cost"
+                min="0.01"
+                step="0.01"
+                placeholder="e.g. 500.00"
+                value="{{ form_data.get('estimated_cost', '') }}"
+                required
+              />
+            </div>
+            <div class="col-sm-6">
+              <label for="estimated_return" class="form-label fw-semibold">
+                Estimated Return / Impact ($) <span class="text-danger">*</span>
+              </label>
+              <input
+                type="number"
+                class="form-control"
+                id="estimated_return"
+                name="estimated_return"
+                min="0.01"
+                step="0.01"
+                placeholder="e.g. 2000.00"
+                value="{{ form_data.get('estimated_return', '') }}"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="tools_materials" class="form-label fw-semibold">Tools / Materials Needed <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              id="tools_materials"
+              name="tools_materials"
+              placeholder="e.g. 3D printer, Arduino, PVC pipes"
+              value="{{ form_data.get('tools_materials', '') }}"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Safety Badge Achieved?</label>
+            <div class="d-flex gap-3">
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="safety_badge"
+                  id="safety_yes"
+                  value="yes"
+                  {% if form_data.get('safety_badge') == 'yes' %}checked{% endif %}
+                />
+                <label class="form-check-label" for="safety_yes">Yes</label>
+              </div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="radio"
+                  name="safety_badge"
+                  id="safety_no"
+                  value="no"
+                  {% if form_data.get('safety_badge', 'no') == 'no' %}checked{% endif %}
+                />
+                <label class="form-check-label" for="safety_no">No</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">Submit Project Idea</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

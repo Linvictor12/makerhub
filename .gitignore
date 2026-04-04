@@ -1,0 +1,10 @@
+# SQLite database
+*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
