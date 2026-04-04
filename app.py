@@ -115,8 +115,18 @@ HEAD = """<!DOCTYPE html><html lang="en"><head>
 <style>""" + CSS + """</style></head><body>"""
 
 def nav(active):
-    links = {'index':'Leaderboard','challenge':'Challenge','submit':'Submit Idea'}
-    urls  = {'index':'/','challenge':'/challenge','submit':'/submit'}
+    links = {
+        'index': 'Leaderboard',
+        'challenge': 'Challenge',
+        'submit': 'Submit Idea',
+        'safety_info': 'Safety Badge Info'
+    }
+    urls  = {
+        'index': '/',
+        'challenge': '/challenge',
+        'submit': '/submit',
+        'safety_info': '/safety-requirements'
+    }
     parts = ''.join(
         f'<a href="{urls[k]}" class="{"on" if k==active else ""}">{v}</a>'
         for k, v in links.items()
@@ -213,10 +223,39 @@ def challenge():
 
     body = f"""<h1>Active Challenge</h1>
 <p class="sub">Entries ranked by ROI score &mdash; estimated return &divide; estimated cost.</p>
-<div class="banner">
-  <div><h2>&#127942; Spring Build-Off 2025</h2><p>Open to all school-based clubs &amp; orgs.</p></div>
-  <span class="badge bw" style="font-size:13px;padding:6px 14px">Deadline: May 15</span>
-</div>
+<details style="margin-bottom:18px">
+  <summary class="banner" style="cursor:pointer;list-style:none">
+    <div>
+      <h2>&#127942; Spring Build-Off 2025</h2>
+      <p>Open to all school-based clubs &amp; orgs. Click to view supplier details.</p>
+    </div>
+    <span class="badge bw" style="font-size:13px;padding:6px 14px">Deadline: May 15</span>
+  </summary>
+  <div class="card" style="margin-top:10px">
+    <div style="font-family:var(--head);font-size:15px;font-weight:600;margin-bottom:10px">Prepared Supply Packages</div>
+    <div class="pgrid" style="margin-bottom:14px">
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-weight:500;color:var(--accent)">Prototyping Kit</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">PLA filament, breadboards, sensors, soldering tools, hand tools.</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-weight:500;color:var(--accent2)">Manufacturing Starter Pack</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Sheet stock, fasteners, safety consumables, jigs, drill/cut accessories.</div>
+      </div>
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px">
+        <div style="font-weight:500;color:var(--warn)">Electronics Build Pack</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">Microcontrollers, power modules, wiring sets, test probes, enclosures.</div>
+      </div>
+    </div>
+    <div style="font-family:var(--head);font-size:15px;font-weight:600;margin-bottom:8px">Supplier Interest Areas</div>
+    <div class="desc" style="margin-top:0">
+      Suppliers are prioritizing ideas with clear community use, strong prototyping plans,
+      realistic paths to small-batch manufacturing, repairability, and measurable student impact.
+      They are especially interested in energy, accessibility, assistive devices, campus infrastructure,
+      and reusable systems that can scale to multiple clubs.
+    </div>
+  </div>
+</details>
 <div class="card" style="margin-bottom:20px">
   <div style="font-family:var(--head);font-size:15px;font-weight:600;margin-bottom:12px">Prize Structure</div>
   <div class="pgrid">
@@ -244,6 +283,29 @@ def challenge():
 <div style="font-family:var(--head);font-size:16px;font-weight:600;margin-bottom:14px">Top Entries by ROI</div>
 {rows}"""
     return page('challenge', body)
+
+
+@app.route('/safety-requirements')
+def safety_requirements():
+    body = """<h1>Safety Badge Requirements</h1>
+<p class="sub">Guidelines for earning the MakerHub Safety Badge before submitting a challenge idea.</p>
+<div class="card" style="margin-bottom:14px">
+  <div style="font-family:var(--head);font-size:16px;font-weight:700;margin-bottom:10px">Minimum Requirements</div>
+  <div class="desc" style="margin:0 0 10px 0">1. Complete tool orientation for all members on the project team.</div>
+  <div class="desc" style="margin:0 0 10px 0">2. Submit a hazard checklist covering electrical, mechanical, and workspace risks.</div>
+  <div class="desc" style="margin:0 0 10px 0">3. Identify required PPE and include safe-use steps in your project plan.</div>
+  <div class="desc" style="margin:0">4. Pass a quick advisor review and post emergency contacts in the build area.</div>
+</div>
+<div class="card" style="margin-bottom:14px">
+  <div style="font-family:var(--head);font-size:16px;font-weight:700;margin-bottom:10px">Evidence To Prepare</div>
+  <div class="desc" style="margin:0 0 10px 0">Training attendance list (names + date), completed risk checklist, and advisor sign-off.</div>
+  <div class="desc" style="margin:0">If your project uses power tools or chemicals, include equipment-specific procedures and supervision notes.</div>
+</div>
+<div class="card">
+  <div style="font-family:var(--head);font-size:16px;font-weight:700;margin-bottom:10px">How Badge Status Is Used</div>
+  <div class="desc" style="margin:0">Projects with the badge display a challenge-eligible safety marker on leaderboard and challenge views.</div>
+</div>"""
+    return page('safety_info', body)
 
 
 @app.route('/submit', methods=['GET', 'POST'])
